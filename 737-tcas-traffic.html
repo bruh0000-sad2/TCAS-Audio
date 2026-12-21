@@ -1,41 +1,4 @@
-<audio id="myAudio" src="737-tcas-traffic.mp3" autoplay></audio>
-
-<div class="custom-player">
-  <button id="playBtn">Pause</button>
-  <input type="range" id="seekBar" value="0" min="0" step="1">
-</div>
-
-<script>
-  const audio = document.getElementById('myAudio');
-  const playBtn = document.getElementById('playBtn');
-  const seekBar = document.getElementById('seekBar');
-
-  // Attempt autoplay on load; if blocked, play on first page click
-  audio.play().catch(() => {
-    playBtn.textContent = 'Play';
-    document.addEventListener('click', () => {
-      audio.play();
-      playBtn.textContent = 'Pause';
-    }, { once: true });
-  });
-
-  playBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // Prevents triggering the document click listener twice
-    if (audio.paused) {
-      audio.play();
-      playBtn.textContent = 'Pause';
-    } else {
-      audio.pause();
-      playBtn.textContent = 'Play';
-    }
-  });
-
-  audio.addEventListener('timeupdate', () => {
-    seekBar.max = audio.duration || 0;
-    seekBar.value = audio.currentTime;
-  });
-
-  seekBar.addEventListener('input', () => {
-    audio.currentTime = seekBar.value;
-  });
-</script>
+<audio autoplay controls>
+  <source src="737-tcas-traffic.html.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
